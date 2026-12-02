@@ -215,6 +215,7 @@
 
 .donate-page .grid {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-8);
   padding: 0 var(--container-padding);
   max-width: var(--container-xl);
