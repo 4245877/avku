@@ -3,7 +3,9 @@
 import Base from "../../layouts/Base.astro";
 import "../../styles/pages/news.css";
 import { getCollection, render } from "astro:content";
+import PublicationAliases from "../PublicationAliases.astro";
 import { SITE_URL, absoluteUrl, localePath, useTranslations, type Lang } from "../../i18n/ui";
+import { newsPublications } from "../../lib/publications";
 
 interface Props {
   lang: Lang;
@@ -43,78 +45,31 @@ const categories = [
 const categoryMap = Object.fromEntries(categories.map((c) => [c.key, c.label]));
 const categoryMapEn = Object.fromEntries(categories.map((c) => [c.key, c.labelEn]));
 
-const formatDateUk = (iso) => {
-  const value = String(iso ?? "");
-  const date = new Date(`${value}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("uk-UA", { day: "numeric", month: "long", year: "numeric" }).format(date);
-};
-const formatDateEn = (iso) => {
-  const value = String(iso ?? "");
-  const date = new Date(`${value}T00:00:00`);
-  if (Number.isNaN(date.getTime())) return value;
-  return new Intl.DateTimeFormat("en", { day: "numeric", month: "long", year: "numeric" }).format(date);
-};
-
-const newsTranslations = {
-  "2026-06-14-solomianskyi-charity-fair": {
-    title: "AVKU joined a charity fair supporting the Svoboda battalion",
-    excerpt: "A charity fair was held in Vidradnyi Park, with proceeds going toward FPV drones for the Svoboda battalion of the Rubizh National Guard brigade.",
-    imgAlt: "Participants of the charity fair in Vidradnyi Park with an FPV drone",
-    sourceLabel: "Bohdan Kolodiy on Facebook",
-  },
-  "2026-05-15-34-marine-brigade-ecoflow": {
-    title: "EcoFlow delivered for the 34th Separate Marine Brigade",
-    excerpt: "A high-capacity EcoFlow charging station was delivered to the mortar battalion of the 34th Separate Marine Brigade for uninterrupted work and communications.",
-    imgAlt: "EcoFlow charging station delivered for the 34th Separate Marine Brigade",
-    sourceLabel: "AVKU website",
-  },
-  "2026-02-12-kharkiv-16-corps-5201": {
-    title: "Support for defenders in Kharkiv region: aid for the 16th Army Corps, military unit 5201",
-    excerpt: "A generator, FPV drones, camouflage nets, and other essentials were delivered to the 16th Army Corps, military unit 5201.",
-    imgAlt: "Aid delivery to the 16th Army Corps, military unit 5201, Kharkiv region",
-    sourceLabel: "AVKU website",
-  },
-};
-
-const newsEntries = await getCollection("news", ({ data }) => data.draft !== true);
-
-const news = await Promise.all(newsEntries
-  .map(async (entry) => {
-    const id = entry.id.replace(/\/index$/, "");
-    const data = entry.data;
-    const tr = newsTranslations[id] || {};
+const allNewsEntries = await getCollection("news");
+const aliases = allNewsEntries
+  .filter(({ data }) => data.draft !== true && data.reportId)
+  .map(({ id, data }) => ({
+    id: id.replace(/\/index$/, ""),
+    title: pick(data.title, data.titleEn || data.title),
+    href: `${link("/reports")}#report-${data.reportId}`,
+  }));
+const publications = newsPublications(allNewsEntries);
+const news = await Promise.all(publications
+  .map(async (publication) => {
+    const { entry, ...data } = publication;
     const { Content } = await render(entry);
     return {
-      id,
-      title: data.title,
-      titleEn: data.titleEn || tr.title || data.title,
-      dateISO: data.dateISO,
-      dateTimeISO: data.dateTimeISO || `${data.dateISO}T00:00:00+03:00`,
-      dateLabel: data.dateLabel || formatDateUk(data.dateISO),
-      dateLabelEn: formatDateEn(data.dateISO),
+      ...data,
       categoryKey: data.categoryKey || "zsu",
       categoryLabel: categoryMap[data.categoryKey] || "Новини",
       categoryLabelEn: categoryMapEn[data.categoryKey] || "News",
-      excerpt: data.excerpt,
-      excerptEn: data.excerptEn || tr.excerpt || data.excerpt,
       href: data.href || "",
-      img: data.img || "",
-      imgAlt: data.imgAlt || data.title,
-      imgAltEn: data.imgAltEn || tr.imgAlt || data.titleEn || tr.title || data.imgAlt || data.title,
       media: data.media || [],
-      sourceLabel: data.sourceLabel || "Сайт АВКУ",
-      sourceLabelEn: data.sourceLabelEn || tr.sourceLabel || "AVKU website",
       bodyText: "body" in entry ? String(entry.body || "") : "",
       Content,
     };
   })
 );
-
-news.sort((a, b) => {
-  const byTime = Date.parse(b.dateTimeISO) - Date.parse(a.dateTimeISO);
-  return byTime || a.id.localeCompare(b.id);
-});
 
 const featured = news[0] ?? null;
 
@@ -149,6 +104,7 @@ const orgJsonLd = {
 ---
 
 <Base lang={lang} title={t("meta_news_title")} description={t("meta_news_desc")} path="/news">
+  <PublicationAliases aliases={aliases} lang={lang} />
   <Fragment slot="head">
     <meta name="author" content="АВКУ" />
     <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
@@ -227,13 +183,14 @@ const orgJsonLd = {
         </div>
 
         <div class="news-items stack" id="newsList">
-          {news.map((n) => {
+          {news.map((n, index) => {
             const Content = n.Content;
             return (
               <article
               id={n.id}
               class="news-card" data-news-card="1" data-cat={n.categoryKey || ""}
               data-date={n.dateTimeISO || n.dateISO || ""}
+              data-order={index}
               data-title={`${n.title || ""} ${n.titleEn || ""}`.toLowerCase()}
               data-text={`${n.excerpt || ""} ${n.excerptEn || ""} ${n.bodyText || ""}`.toLowerCase()}
             >
@@ -380,7 +337,6 @@ const orgJsonLd = {
 
       const norm = (s) => (s || "").toString().trim().toLowerCase();
       const isEn = () => (document.documentElement.lang || "uk").toLowerCase().startsWith("en");
-      const parseDate = (iso) => { const t = Date.parse(iso || ""); return Number.isFinite(t) ? t : 0; };
 
       function matches(card, query, catKey) {
         if (catKey && catKey !== "all") {
@@ -399,9 +355,9 @@ const orgJsonLd = {
 
         const filtered = allCards.filter((c) => matches(c, query, cat));
         filtered.sort((a, b) => {
-          const da = parseDate(a.getAttribute("data-date"));
-          const db = parseDate(b.getAttribute("data-date"));
-          return sortVal === "old" ? da - db : db - da;
+          const orderA = Number(a.getAttribute("data-order"));
+          const orderB = Number(b.getAttribute("data-order"));
+          return sortVal === "old" ? orderB - orderA : orderA - orderB;
         });
 
         allCards.forEach((c) => { c.style.display = "none"; });
@@ -428,7 +384,23 @@ const orgJsonLd = {
       sortEl.addEventListener("change", () => { visibleLimit = INITIAL_VISIBLE; render(); });
       loadMoreBtn.addEventListener("click", () => { visibleLimit += STEP; render(); });
 
+      function revealHashTarget() {
+        let id;
+        try { id = decodeURIComponent(window.location.hash.slice(1)); }
+        catch { return; }
+        const target = allCards.find((card) => card.id === id);
+        if (!target) return;
+        searchEl.value = "";
+        categoryEl.value = "all";
+        sortEl.value = "new";
+        visibleLimit = Math.max(INITIAL_VISIBLE, allCards.indexOf(target) + 1);
+        render();
+        requestAnimationFrame(() => target.scrollIntoView());
+      }
+
+      window.addEventListener("hashchange", revealHashTarget);
       render();
+      revealHashTarget();
     })();
   </script>
 </Base>

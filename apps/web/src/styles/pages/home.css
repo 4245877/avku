@@ -670,6 +670,15 @@
   overflow: hidden;
 }
 
+.news-item__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--space-5);
+}
+
 .news-item::before {
   content: '';
   position: absolute;

@@ -34,12 +34,15 @@ const news = defineCollection({
         poster: z.string().optional(),
         href: z.string().optional(),
         alt: z.string().optional(),
+        altEn: z.string().optional(),
         caption: z.string().optional(),
       })
     ).optional().default([]),
     sourceLabel: z.string().optional(),
     sourceLabelEn: z.string().optional(),
     showOnHome: z.boolean().optional().default(false),
+    // Старий адрес новини після перенесення результату допомоги до звітів.
+    reportId: z.string().regex(/^[a-z0-9-]+$/).optional(),
     draft: z.boolean().optional().default(false),
   }),
 });
@@ -56,6 +59,8 @@ const reports = defineCollection({
     summaryFallback: z.string(),
     summaryEn: z.string().optional(),
     summaryKey: z.string().optional(),
+    sourceLabel: z.string().optional(),
+    sourceLabelEn: z.string().optional(),
     dateISO: z.string(),
     dateTimeISO: z.string().optional(),
     category: z.enum([
@@ -73,6 +78,7 @@ const reports = defineCollection({
         poster: z.string().optional(),
         href: z.string().optional(),
         alt: z.string().optional(),
+        altEn: z.string().optional(),
         caption: z.string().optional(),
       })
     ).optional().default([]),
@@ -90,9 +96,13 @@ const reports = defineCollection({
     }).optional(),
     social: z.object({
       labelFallback: z.string().optional(),
+      labelEn: z.string().optional(),
       labelKey: z.string().optional(),
       href: z.string().optional(),
     }).optional(),
+    // Сумісність опублікованих адрес після перенесення або об'єднання.
+    newsId: z.string().regex(/^[a-z0-9-]+$/).optional(),
+    reportId: z.string().regex(/^[a-z0-9-]+$/).optional(),
     draft: z.boolean().optional().default(false),
   }),
 });

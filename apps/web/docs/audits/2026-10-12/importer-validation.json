@@ -1,0 +1,29 @@
+{
+  "checked_on": "2026-10-13",
+  "checks": [
+    {
+      "name": "No automatic archive import",
+      "passed": true
+    },
+    {
+      "name": "Only explicitly selected record imported",
+      "passed": true
+    },
+    {
+      "name": "Existing canonical or alias file cannot be overwritten",
+      "passed": true
+    },
+    {
+      "name": "Unknown ID rejected",
+      "passed": true
+    },
+    {
+      "name": "Malformed arguments rejected",
+      "passed": true
+    },
+    {
+      "name": "Duplicate source IDs rejected before import",
+      "passed": true
+    }
+  ]
+}

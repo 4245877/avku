@@ -3,6 +3,8 @@
 import Base from "../../layouts/Base.astro";
 import "../../styles/pages/reports.css";
 import { getCollection, render } from "astro:content";
+import PublicationAliases from "../PublicationAliases.astro";
+import { publishedPublications } from "../../lib/publications";
 import { localePath, useTranslations, type Lang } from "../../i18n/ui";
 
 interface Props {
@@ -36,7 +38,17 @@ const categories = [
   { id: "other", labelKey: "reports_filter_other" },
 ];
 
-const reportEntries = await getCollection("reports", ({ data }) => data.draft !== true);
+const allReportEntries = await getCollection("reports", ({ data }) => data.draft !== true);
+const reportEntries = publishedPublications(allReportEntries);
+const aliases = allReportEntries
+  .filter(({ data }) => data.newsId || data.reportId)
+  .map(({ id, data }) => ({
+    id: `report-${id.replace(/\/index$/, "")}`,
+    title: pick(data.titleFallback, data.titleEn || data.titleFallback),
+    href: data.newsId
+      ? `${link("/news")}#${data.newsId}`
+      : `${link("/reports")}#report-${data.reportId}`,
+  }));
 
 const reports = await Promise.all(reportEntries.map(async (entry) => {
   const id = entry.id.replace(/\/index$/, "");
@@ -60,10 +72,7 @@ const reports = await Promise.all(reportEntries.map(async (entry) => {
   };
 }));
 
-const reportsSorted = [...reports].sort((a, b) => {
-  const byTime = Date.parse(b.dateTimeISO) - Date.parse(a.dateTimeISO);
-  return byTime || a.id.localeCompare(b.id);
-});
+const reportsSorted = reports;
 
 function formatDate(iso) {
   const s = String(iso ?? "");
@@ -116,6 +125,7 @@ const reportDocLabelEn = (_doc, index) => `Document / confirmation${index > 0 ? 
 ---
 
 <Base lang={lang} title={t("meta_reports_title")} description={t("meta_reports_desc")} path="/reports">
+  <PublicationAliases aliases={aliases} lang={lang} />
   <div class="container" id="reports">
     <section class="page-hero" aria-labelledby="reports-title">
       <h1 id="reports-title" data-translate="reports_title">{t("reports_title")}</h1>
@@ -199,7 +209,7 @@ const reportDocLabelEn = (_doc, index) => `Document / confirmation${index > 0 ? 
                       <section class="report-media report-media--inline" aria-label={pick("Матеріали публікації", "Post media")}>
                         <ul class="report-media__grid">
                           {media.map((m, idx) => {
-                            const altText = pick(String(m.alt ?? ""), reportMediaAltEn(r, idx));
+                            const altText = pick(String(m.alt ?? ""), m.altEn || reportMediaAltEn(r, idx));
                             const captionText = pick(String(m.caption ?? ""), reportMediaCaptionEn(r, idx));
                             const isVideo = m.type === "video";
                             return (
@@ -246,7 +256,7 @@ const reportDocLabelEn = (_doc, index) => `Document / confirmation${index > 0 ? 
 
                       {r.social?.href ? (
                         <a class="btn btn-outline" href={url(r.social.href)} target="_blank" rel="noopener">
-                          <span>{pick(String(r.social.labelFallback ?? "Джерело"), "Source post")}</span>
+                          <span>{pick(String(r.social.labelFallback ?? "Джерело"), r.social.labelEn || "Source post")}</span>
                         </a>
                       ) : null}
 

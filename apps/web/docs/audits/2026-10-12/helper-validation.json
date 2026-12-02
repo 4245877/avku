@@ -1,0 +1,41 @@
+{
+  "checked_at_utc": "2026-10-13T15:16:16.004Z",
+  "checks": [
+    {
+      "name": "Calendar date precedes timestamps across time zones",
+      "passed": true
+    },
+    {
+      "name": "Time and stable ID resolve same date",
+      "passed": true
+    },
+    {
+      "name": "Draft future invalid dates and aliases excluded",
+      "passed": true
+    },
+    {
+      "name": "Kyiv calendar date near UTC midnight",
+      "passed": true
+    },
+    {
+      "name": "Date labels stable without timezone date shift",
+      "passed": true
+    },
+    {
+      "name": "Video uses poster",
+      "passed": true
+    },
+    {
+      "name": "Video without poster falls back to actual photo",
+      "passed": true
+    },
+    {
+      "name": "No invented cover",
+      "passed": true
+    },
+    {
+      "name": "Home candidates include news without manual flag",
+      "passed": true
+    }
+  ]
+}

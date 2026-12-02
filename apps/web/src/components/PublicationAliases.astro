@@ -1,0 +1,34 @@
+---
+interface Props {
+  aliases: { id: string; href: string; title: string }[];
+  lang: "uk" | "en";
+}
+const { aliases, lang } = Astro.props;
+---
+
+{aliases.map((alias) => (
+  <aside class="publication-alias container" id={alias.id} data-publication-alias>
+    <p>
+      {lang === "en" ? "This publication is available at its updated address:" : "Публікація доступна за оновленою адресою:"}
+      {" "}<a href={alias.href}>{alias.title}</a>
+    </p>
+  </aside>
+))}
+
+<style>
+  .publication-alias { display: none; }
+  .publication-alias:target { display: block; padding-block: 1rem; }
+</style>
+
+<script>
+  function followPublicationAlias() {
+    let id: string;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const alias = document.getElementById(id);
+    if (!alias?.hasAttribute("data-publication-alias")) return;
+    const link = alias.querySelector<HTMLAnchorElement>("a[href]");
+    if (link) location.replace(link.href);
+  }
+  followPublicationAlias();
+  window.addEventListener("hashchange", followPublicationAlias);
+</script>

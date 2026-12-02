@@ -1,0 +1,222 @@
+{
+  "checked_at": "2026-10-12",
+  "timezone_for_user_dates": "Europe/Kyiv",
+  "scope": "Открытые источники и сохраненный аудит; тексты текущей Facebook-ленты получить не удалось. В этом JSON нет HTML-оболочек Facebook, данных сессии, cookies или временных файлов.",
+  "counts": {
+    "facebook_posts_fully_verified_this_run": 0,
+    "facebook_posts_documented_in_historical_audit": 3,
+    "new_facebook_posts_ready_to_publish": 0,
+    "historical_facebook_posts_revalidated_on_facebook_this_run": 0
+  },
+  "coverage_limit": "Current group feed, posts after 2026-09-22, comments, hidden or private content and the full chronological archive were not received. Search absence is not evidence that a post does not exist.",
+  "search": {
+    "tools": [
+      "web.run",
+      "search_service.web_run"
+    ],
+    "matching_group_facebook_posts_found": 0,
+    "queries": [
+      "site:facebook.com/groups/555103805361838/posts/ АВКУ 2026",
+      "site:facebook.com/groups/555103805361838/ 2026 вересень",
+      "\"Асоціація волонтерських команд України\" 2026 вересень",
+      "\"555103805361838\" site:facebook.com",
+      "\"555103805361838\"",
+      "site:facebook.com/groups/555103805361838 \"жовт\"",
+      "site:facebook.com/groups/555103805361838 \"верес\"",
+      "site:facebook.com/groups/555103805361838 \"передали\"",
+      "site:facebook.com/bogdan.kolodiy.go \"2026\"",
+      "site:facebook.com \"Асоціація волонтерських команд України\"",
+      "\"Асоціація волонтерських команд України\" \"жовтня\" \"2026\"",
+      "\"Богдан Колодій\" \"вересня\" \"2026\"",
+      "\"Богдан Колодій\" \"жовтня\" \"2026\""
+    ],
+    "snippets_policy": "Unrelated search results, cached AVKU pages and registry pages excluded. Search snippets alone are not full verification of a Facebook publication."
+  },
+  "historical_facebook_materials": [
+    {
+      "title": "Отримання маскувальних сіток і смаколиків бригадою «Спартан»",
+      "source_url": "https://www.facebook.com/groups/555103805361838/posts/2193681244837411/",
+      "original_url": "https://www.facebook.com/reel/1997766547575968/",
+      "original_publication_date": "2026-09-21T20:53:13+03:00",
+      "group_publication_date": "2026-09-22T00:47:39+03:00",
+      "verification": "Historical audit 2026-09-22 plus complete local spartan-source.json, not current Facebook access",
+      "site_status": "already_present_in_local_content_and_current_live_reports_html",
+      "content_file": "apps/web/src/content/reports/report-2026-09-21-spartan-aid-feedback.md",
+      "decision": "Do not duplicate; correct section is reports",
+      "event_date": null,
+      "unsupported_details": [
+        "quantity",
+        "actual transfer date",
+        "named partner organizations",
+        "cost"
+      ],
+      "canonical_site_url_after_editorial_changes": "https://avku.org/reports/#report-report-2026-09-21-spartan-aid-feedback"
+    },
+    {
+      "title": "Ітоги року і новорічне звернення АВКУ",
+      "source_url": "https://www.facebook.com/groups/555103805361838/permalink/1976640783208126/",
+      "original_url": "https://www.facebook.com/reel/1218371606890972/",
+      "original_publication_date": "2025-12-31T18:40:48+02:00",
+      "group_publication_date": "2025-12-31T18:43:52+02:00",
+      "verification": "Historical audit summary only; current post and full video not accessed",
+      "site_status": "Thematically related report-2025-year-end-gratitude exists; identity not verified",
+      "decision": "Deferred; do not create duplicate or claim current verification",
+      "canonical_site_url_after_editorial_changes": "https://avku.org/news/#2025-12-31-year-end-gratitude"
+    },
+    {
+      "title": "Емблема АВКУ без опису події",
+      "source_url": "https://www.facebook.com/groups/555103805361838/permalink/1590611255144416/",
+      "group_publication_date": "2024-07-24T02:27:41+03:00",
+      "verification": "Historical audit summary only",
+      "site_status": "Not a publication candidate",
+      "decision": "Exclude: image alone does not describe volunteering result or a news event"
+    }
+  ],
+  "additional_primary_sources": [
+    {
+      "title": "Національна поліція України. Звіт про результати роботи 2025",
+      "url": "https://npu.gov.ua/static-objects/npu/sites/1/zvit-npu-2025.pdf",
+      "status": "full_pdf_opened_relevant_page_read",
+      "printed_page": 125,
+      "pdf_page_zero_based": 124,
+      "section": "Розділ 8. Громадськість та комунікація; 8.2. Спільні проєкти з недержавними організаціями",
+      "context": "АВКУ названа серед організацій, які надали благодійну допомогу підрозділам ГУНП у м. Києві, залученим до відсічі російської агресії.",
+      "safe_excerpt": "громадською спілкою «Асоціація волонтерських команд України»",
+      "date_limits": "Annual reporting period 2025; exact publication date and individual delivery dates not given in examined text. Search engine says published six months ago, which is not an exact source date.",
+      "attribution_limits": "Equipment list and aggregate eight vehicles refer collectively to all named donors. No quantity or specific equipment type can be attributed solely to AVKU.",
+      "local_match": "No match for npu.gov, Нацполіція, ГУНП or police wording in src/content or src/data",
+      "decision": "Editorial supporting-source candidate; do not add a dated new delivery report from this aggregate document"
+    },
+    {
+      "title": "100 кращих кейсів партнерства влади та громади «ТОП-100» у 2025 році",
+      "url": "https://dsk.kyivcity.gov.ua/yarmarok-proiektiv-hromadskykh-orhanizatsii-top-100/2025",
+      "status": "full_relevant_page_opened",
+      "publication_date": "2025-07-14T17:38:00+03:00",
+      "fact": "АВКУ наведена в переліку: допомога частинам ЗСУ, людям із соціально вразливих груп та внутрішньо переміщеним особам.",
+      "decision": "Historical background; no specific new transfer and no Facebook linkage. Do not treat list membership as evidence of winning a specific award."
+    },
+    {
+      "title": "Меморандум А7297, АВКУ та Святошинської РДА",
+      "url": "https://svyat.kyivcity.gov.ua/news/kerivniki-viyskovoi-chastini-gromadskoi-spilki-ta-svyatoshinskoi-rda-pidpisali-memorandum-pro-spivpratsyu-ta-vzaemodiyu-v-pitannyakh-nadannya-dopomogi-viyskovim-zsu",
+      "status": "full_relevant_page_opened",
+      "publication_date": "2023-08-02T13:39:00+03:00",
+      "fact": "Керівники військової частини А7297, АВКУ та Святошинської РДА підписали меморандум про координацію допомоги військовим.",
+      "decision": "Historical partnership news candidate, not current Facebook news or aid result; excluded from current import"
+    }
+  ],
+  "snippet_only_candidates_excluded": [
+    {
+      "title": "PLANTOKON partner page",
+      "url": "https://www.plantokon.org.ua/",
+      "reason": "Search snippet mentions Bohdan Kolodiy and multiple events, but full page unavailable; no reliable single event date or relation to new Facebook post"
+    },
+    {
+      "title": "Land Rover для 321-ї бригади ТрО",
+      "url": "https://svyat.kyivcity.gov.ua/news/svyatoshinska-rayonna-vlada-razom-z-volonterskimi-organizatsiyami-prodovzhue-dopomagati-nashim-geroichnim-zakhisnikam",
+      "reason": "Historical government search snippet from approximately 2023; full page unavailable, exact date not checked. Not current verified Facebook publication"
+    },
+    {
+      "title": "Company registry pages",
+      "reason": "Registration data and crawl timestamps are not volunteer news events or performed aid reports"
+    },
+    {
+      "title": "Veterinary conference mentioning АВКУ",
+      "url": "https://vetskills.com.ua/konferentsiya",
+      "reason": "АВКУ acronym belongs to unrelated veterinary association context; exclude wrong organization"
+    }
+  ],
+  "historical_audit_paths": [
+    "apps/web/docs/audits/2026-09-22/README.md",
+    "apps/web/docs/audits/2026-09-22/spartan-source.json",
+    "apps/web/docs/audits/2026-09-22-topic-cleanup.md"
+  ],
+  "attempted_urls": [
+    {
+      "url": "https://www.facebook.com/groups/555103805361838/",
+      "method": "web.open",
+      "status": "temporarily_blocked",
+      "detail": "Returned Facebook temporarily blocked page; provider describes cached page as 1.4 years old. It contains no group posts."
+    },
+    {
+      "url": "https://www.facebook.com/groups/555103805361838/?locale=ru_RU",
+      "method": "direct_public_curl_once",
+      "status": "http_200_public_shell_without_posts",
+      "detail": "651163 bytes, expected group title, no visible post text, no message or creation_time data, post_id only null in route params. Not a successful content check."
+    },
+    {
+      "url": "https://www.facebook.com/groups/555103805361838/posts/2193681244837411/",
+      "method": "web.open",
+      "status": "cache_miss"
+    },
+    {
+      "url": "https://www.facebook.com/groups/555103805361838/permalink/1976640783208126/",
+      "method": "web.open",
+      "status": "cache_miss"
+    },
+    {
+      "url": "https://www.facebook.com/groups/555103805361838/permalink/1590611255144416/",
+      "method": "web.open",
+      "status": "cache_miss"
+    },
+    {
+      "url": "https://avku.org/news/",
+      "method": "web.open",
+      "status": "cache_miss",
+      "note": "Parent separately fetched current live HTML."
+    },
+    {
+      "url": "https://avku.org/en/news/",
+      "method": "web.open",
+      "status": "cache_miss_search_index_available",
+      "note": "Search index content is not independent Facebook evidence."
+    },
+    {
+      "url": "https://avku.org/en/reports/",
+      "method": "web.open",
+      "status": "cache_miss_search_index_available",
+      "note": "Search index and parent live HTML both contain already published Spartan report."
+    },
+    {
+      "url": "https://npu.gov.ua/static-objects/npu/sites/1/zvit-npu-2025.pdf",
+      "method": "web.open_full_pdf",
+      "status": "available"
+    },
+    {
+      "url": "https://dsk.kyivcity.gov.ua/yarmarok-proiektiv-hromadskykh-orhanizatsii-top-100/2025",
+      "method": "web.open",
+      "status": "available"
+    },
+    {
+      "url": "https://www.plantokon.org.ua/",
+      "method": "web.open",
+      "status": "cache_miss_search_snippet_only"
+    },
+    {
+      "url": "https://svyat.kyivcity.gov.ua/news/svyatoshinska-rayonna-vlada-razom-z-volonterskimi-organizatsiyami-prodovzhue-dopomagati-nashim-geroichnim-zakhisnikam",
+      "method": "web.open",
+      "status": "cache_miss_search_snippet_only"
+    },
+    {
+      "url": "https://svyat.kyivcity.gov.ua/news/kerivniki-viyskovoi-chastini-gromadskoi-spilki-ta-svyatoshinskoi-rda-pidpisali-memorandum-pro-spivpratsyu-ta-vzaemodiyu-v-pitannyakh-nadannya-dopomogi-viyskovim-zsu",
+      "method": "web.open",
+      "status": "available_historical_2023"
+    }
+  ],
+  "site_baseline_verification": {
+    "urls": [
+      "https://avku.org/news/",
+      "https://avku.org/reports/"
+    ],
+    "status": "current_live_html_read_by_root_agent_all_249_existing_ids_matched",
+    "news_records": 10,
+    "reports_records": 239,
+    "claim_limit": "Совпадение записей с действующим сайтом подтверждает их наличие, а не достоверность всех фактов по Facebook."
+  },
+  "publication_decision": {
+    "new_facebook_posts_imported": 0,
+    "existing_records_reclassified": 40,
+    "existing_records_merged_into_news": 7,
+    "retained_dates": "Даты старых материалов сохранены. Они не объявляются повторно проверенными датами фактической передачи помощи.",
+    "no_current_facebook_verification": true
+  }
+}

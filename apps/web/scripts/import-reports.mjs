@@ -6,6 +6,21 @@ const root = process.cwd();
 const inputFile = path.join(root, "src", "data", "reports.json");
 const outDir = path.join(root, "src", "content", "reports");
 
+// JSON — історичний архів, а Markdown — поточний редакційний контент.
+// Імпортуємо лише явно вибрані, перевірені записи та не перезаписуємо Markdown.
+const requestedIds = new Set();
+const args = process.argv.slice(2);
+for (let index = 0; index < args.length; index += 2) {
+  if (args[index] !== "--id" || !args[index + 1] || args[index + 1].startsWith("--")) {
+    throw new Error("Usage: node scripts/import-reports.mjs --id <verified-report-id> [--id <id>]");
+  }
+  requestedIds.add(args[index + 1]);
+}
+if (!requestedIds.size) {
+  console.log("No records imported. Select verified archive records explicitly with --id <report-id>.");
+  process.exit(0);
+}
+
 function normalizeReports(data) {
   if (Array.isArray(data)) return data;
   if (Array.isArray(data?.reports)) return data.reports;
@@ -170,12 +185,19 @@ function frontmatter(data) {
 
 const raw = await fs.readFile(inputFile, "utf8");
 const parsed = JSON.parse(raw);
-const reports = normalizeReports(parsed);
+const reports = normalizeReports(parsed).filter((report) => requestedIds.has(String(report.id)));
+for (const id of requestedIds) {
+  if (!reports.some((report) => String(report.id) === id)) throw new Error(`Unknown archive report: ${id}`);
+  if (reports.filter((report) => String(report.id) === id).length > 1) {
+    throw new Error(`Duplicate archive report: ${id}. Resolve the duplicate before importing.`);
+  }
+}
 
 await fs.mkdir(outDir, { recursive: true });
 
 const usedNames = new Map();
 const skipped = [];
+let imported = 0;
 
 for (const report of reports) {
   const titleFallback = cleanString(report.titleFallback || report.title || report.name);
@@ -214,10 +236,16 @@ for (const report of reports) {
 
   const md = `---\n${frontmatter(data)}\n---\n\n${body}\n`;
 
-  await fs.writeFile(path.join(outDir, `${fileId}.md`), md, "utf8");
+  try {
+    await fs.writeFile(path.join(outDir, `${fileId}.md`), md, { encoding: "utf8", flag: "wx" });
+    imported += 1;
+  } catch (error) {
+    if (error.code !== "EEXIST") throw error;
+    skipped.push({ id: report.id || "", reason: "existing Markdown preserved" });
+  }
 }
 
-console.log(`Imported reports: ${reports.length - skipped.length}`);
+console.log(`Imported reports: ${imported}`);
 console.log(`Skipped reports: ${skipped.length}`);
 
 if (skipped.length) {

@@ -1,0 +1,833 @@
+{
+  "validated_at": "2026-10-13T18:27:17.357528+03:00",
+  "validation_date": "2026-10-13",
+  "artifact": "/tmp/avku-reviewed-build",
+  "origin": "file:///tmp/avku-browser-file-build",
+  "browser": "Chromium headless shell 148",
+  "method": "Real browser through Chrome DevTools Protocol pipe, fresh isolated /tmp profile; temporary file transport copy with local URLs rewritten, component JavaScript unchanged",
+  "deployment": false,
+  "checks": [
+    {
+      "name": "uk-desktop home news count",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop home report count",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop home no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "scrollWidth": 1430
+      }
+    },
+    {
+      "name": "uk-desktop home correct language",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop home local covers decoded",
+      "passed": true,
+      "details": [
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/video-posters/2026/1997766547575968.jpg",
+          "ready": true,
+          "alt": "Відеозвіт про отримання маскувальних сіток і смаколиків воїнами бригади «Спартан»"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg",
+          "ready": true,
+          "alt": "Фронтові звіти та подяка військової частини А5106 — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2154921278713408-2415294239275578.jpg",
+          "ready": true,
+          "alt": "Одинадцять маскувальних сіток відправили на Харківський напрямок — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-07/10-sumy-car-repair-1.jpg",
+          "ready": true,
+          "alt": "Автомобіль військовослужбовців, для ремонту якого оголошено збір"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-07/06-group-2128268958045307-28347495681517817.jpg",
+          "ready": true,
+          "alt": "Святошинські волонтери продовжують плести маскувальні сітки — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-06/20-kpba-meeting-4.jpg",
+          "ready": true,
+          "alt": "Богдан Колодій і представник Київської православної богословської академії"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/news/2026-06-14-solomianskyi-charity-fair.jpg",
+          "ready": true,
+          "alt": "Учасники благодійного ярмарку в парку «Відрадний» із FPV-дроном"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/gallery/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B7%D0%B2%D1%96%D1%82%202026/672688222_2399249377209539_8727543777020949384_n.jpg",
+          "ready": true,
+          "alt": "Представники АВКУ на заході"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/gallery/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B7%D0%B2%D1%96%D1%82%202026/657164599_2378124655988678_6958044693094812798_n.jpg",
+          "ready": true,
+          "alt": "Учасники фестивалю SVIY DVIZH"
+        }
+      ]
+    },
+    {
+      "name": "uk-desktop home cards match real news metadata",
+      "passed": true,
+      "details": {
+        "home_ids": [
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-07-10-sumy-car-repair",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-07-06-volunteer-nets-call",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-06-20-kpba-volunteer-support",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-06-14-solomianskyi-charity-fair",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-04-18-volunteer-gratitude",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-03-24-sviy-dvizh-001"
+        ],
+        "feed_first_six": [
+          "2026-07-10-sumy-car-repair",
+          "2026-07-06-volunteer-nets-call",
+          "2026-06-20-kpba-volunteer-support",
+          "2026-06-14-solomianskyi-charity-fair",
+          "2026-04-18-volunteer-gratitude",
+          "2026-03-24-sviy-dvizh-001"
+        ]
+      }
+    },
+    {
+      "name": "uk-desktop news initial pagination",
+      "passed": true,
+      "details": {
+        "total": 37,
+        "visible": 8
+      }
+    },
+    {
+      "name": "uk-desktop news no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop news oldest-first sort",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop news load more",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop news category filter",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop news empty search state",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop older news deep link revealed",
+      "passed": true,
+      "details": {
+        "id": "2025-07-26-military-gratitude-july26"
+      }
+    },
+    {
+      "name": "uk-desktop news-to-report alias redirect",
+      "passed": true,
+      "details": {
+        "id": "2026-02-12-kharkiv-16-corps-5201",
+        "href": "file:///tmp/avku-browser-file-build/reports/index.html#report-report-2026-02-12-kharkiv-16-corps-5201"
+      }
+    },
+    {
+      "name": "uk-desktop reports no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "scrollWidth": 1430
+      }
+    },
+    {
+      "name": "uk-desktop report gallery covers link to three latest reports",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop reports filter",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop report search hides unrelated cards",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop report lightbox opens real image",
+      "passed": true,
+      "details": {
+        "open": true,
+        "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg",
+        "expected": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg"
+      }
+    },
+    {
+      "name": "uk-desktop report lightbox closes",
+      "passed": true
+    },
+    {
+      "name": "uk-desktop report full source text opens",
+      "passed": true,
+      "details": {
+        "found": true,
+        "open": true,
+        "text": 862
+      }
+    },
+    {
+      "name": "uk-desktop report-to-news alias redirect",
+      "passed": true,
+      "details": {
+        "id": "report-report-2024-drone-conference",
+        "href": "file:///tmp/avku-browser-file-build/news/index.html#2024-12-21-drone-conference"
+      }
+    },
+    {
+      "name": "en-desktop home news count",
+      "passed": true
+    },
+    {
+      "name": "en-desktop home report count",
+      "passed": true
+    },
+    {
+      "name": "en-desktop home no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "scrollWidth": 1430
+      }
+    },
+    {
+      "name": "en-desktop home correct language",
+      "passed": true
+    },
+    {
+      "name": "en-desktop home local covers decoded",
+      "passed": true,
+      "details": [
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/video-posters/2026/1997766547575968.jpg",
+          "ready": true,
+          "alt": "Відеозвіт про отримання маскувальних сіток і смаколиків воїнами бригади «Спартан»"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg",
+          "ready": true,
+          "alt": "Фронтові звіти та подяка військової частини А5106 — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2154921278713408-2415294239275578.jpg",
+          "ready": true,
+          "alt": "Одинадцять маскувальних сіток відправили на Харківський напрямок — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-07/10-sumy-car-repair-1.jpg",
+          "ready": true,
+          "alt": "Service members' vehicle for which repair funds are being raised"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-07/06-group-2128268958045307-28347495681517817.jpg",
+          "ready": true,
+          "alt": "Святошинські волонтери продовжують плести маскувальні сітки — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-06/20-kpba-meeting-4.jpg",
+          "ready": true,
+          "alt": "Bohdan Kolodiy and a representative of the Kyiv Orthodox Theological Academy"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/news/2026-06-14-solomianskyi-charity-fair.jpg",
+          "ready": true,
+          "alt": "Participants of the charity fair in Vidradnyi Park with an FPV drone"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/gallery/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B7%D0%B2%D1%96%D1%82%202026/672688222_2399249377209539_8727543777020949384_n.jpg",
+          "ready": true,
+          "alt": "Представники АВКУ на заході"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/gallery/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B7%D0%B2%D1%96%D1%82%202026/657164599_2378124655988678_6958044693094812798_n.jpg",
+          "ready": true,
+          "alt": "Учасники фестивалю SVIY DVIZH"
+        }
+      ]
+    },
+    {
+      "name": "en-desktop home cards match real news metadata",
+      "passed": true,
+      "details": {
+        "home_ids": [
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-07-10-sumy-car-repair",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-07-06-volunteer-nets-call",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-06-20-kpba-volunteer-support",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-06-14-solomianskyi-charity-fair",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-04-18-volunteer-gratitude",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-03-24-sviy-dvizh-001"
+        ],
+        "feed_first_six": [
+          "2026-07-10-sumy-car-repair",
+          "2026-07-06-volunteer-nets-call",
+          "2026-06-20-kpba-volunteer-support",
+          "2026-06-14-solomianskyi-charity-fair",
+          "2026-04-18-volunteer-gratitude",
+          "2026-03-24-sviy-dvizh-001"
+        ]
+      }
+    },
+    {
+      "name": "en-desktop news initial pagination",
+      "passed": true,
+      "details": {
+        "total": 37,
+        "visible": 8
+      }
+    },
+    {
+      "name": "en-desktop news no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "en-desktop news oldest-first sort",
+      "passed": true
+    },
+    {
+      "name": "en-desktop news load more",
+      "passed": true
+    },
+    {
+      "name": "en-desktop news category filter",
+      "passed": true
+    },
+    {
+      "name": "en-desktop news empty search state",
+      "passed": true
+    },
+    {
+      "name": "en-desktop older news deep link revealed",
+      "passed": true,
+      "details": {
+        "id": "2025-07-26-military-gratitude-july26"
+      }
+    },
+    {
+      "name": "en-desktop news-to-report alias redirect",
+      "passed": true,
+      "details": {
+        "id": "2026-02-12-kharkiv-16-corps-5201",
+        "href": "file:///tmp/avku-browser-file-build/en/reports/index.html#report-report-2026-02-12-kharkiv-16-corps-5201"
+      }
+    },
+    {
+      "name": "en-desktop migrated Kharkiv English text preserved",
+      "passed": true,
+      "details": {
+        "title": "Support for defenders in Kharkiv region: aid for the 16th Army Corps, military unit 5201",
+        "summary": "A generator, FPV drones, camouflage nets, and other essentials were delivered to the 16th Army Corps, military unit 5201.",
+        "alt": "Aid delivery to the 16th Army Corps, military unit 5201, Kharkiv region"
+      }
+    },
+    {
+      "name": "en-desktop reports no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 1440,
+        "scrollWidth": 1430
+      }
+    },
+    {
+      "name": "en-desktop report gallery covers link to three latest reports",
+      "passed": true
+    },
+    {
+      "name": "en-desktop reports filter",
+      "passed": true
+    },
+    {
+      "name": "en-desktop report search hides unrelated cards",
+      "passed": true
+    },
+    {
+      "name": "en-desktop report lightbox opens real image",
+      "passed": true,
+      "details": {
+        "open": true,
+        "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg",
+        "expected": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg"
+      }
+    },
+    {
+      "name": "en-desktop report lightbox closes",
+      "passed": true
+    },
+    {
+      "name": "en-desktop report full source text opens",
+      "passed": true,
+      "details": {
+        "found": true,
+        "open": true,
+        "text": 857
+      }
+    },
+    {
+      "name": "en-desktop report-to-news alias redirect",
+      "passed": true,
+      "details": {
+        "id": "report-report-2024-drone-conference",
+        "href": "file:///tmp/avku-browser-file-build/en/news/index.html#2024-12-21-drone-conference"
+      }
+    },
+    {
+      "name": "uk-mobile home news count",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile home report count",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile home no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "uk-mobile home correct language",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile home local covers decoded",
+      "passed": true,
+      "details": [
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/video-posters/2026/1997766547575968.jpg",
+          "ready": true,
+          "alt": "Відеозвіт про отримання маскувальних сіток і смаколиків воїнами бригади «Спартан»"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg",
+          "ready": true,
+          "alt": "Фронтові звіти та подяка військової частини А5106 — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2154921278713408-2415294239275578.jpg",
+          "ready": true,
+          "alt": "Одинадцять маскувальних сіток відправили на Харківський напрямок — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-07/10-sumy-car-repair-1.jpg",
+          "ready": true,
+          "alt": "Автомобіль військовослужбовців, для ремонту якого оголошено збір"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-07/06-group-2128268958045307-28347495681517817.jpg",
+          "ready": true,
+          "alt": "Святошинські волонтери продовжують плести маскувальні сітки — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-06/20-kpba-meeting-4.jpg",
+          "ready": true,
+          "alt": "Богдан Колодій і представник Київської православної богословської академії"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/news/2026-06-14-solomianskyi-charity-fair.jpg",
+          "ready": true,
+          "alt": "Учасники благодійного ярмарку в парку «Відрадний» із FPV-дроном"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/gallery/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B7%D0%B2%D1%96%D1%82%202026/672688222_2399249377209539_8727543777020949384_n.jpg",
+          "ready": true,
+          "alt": "Представники АВКУ на заході"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/gallery/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B7%D0%B2%D1%96%D1%82%202026/657164599_2378124655988678_6958044693094812798_n.jpg",
+          "ready": true,
+          "alt": "Учасники фестивалю SVIY DVIZH"
+        }
+      ]
+    },
+    {
+      "name": "uk-mobile home cards match real news metadata",
+      "passed": true,
+      "details": {
+        "home_ids": [
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-07-10-sumy-car-repair",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-07-06-volunteer-nets-call",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-06-20-kpba-volunteer-support",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-06-14-solomianskyi-charity-fair",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-04-18-volunteer-gratitude",
+          "file:///tmp/avku-browser-file-build/news/index.html#2026-03-24-sviy-dvizh-001"
+        ],
+        "feed_first_six": [
+          "2026-07-10-sumy-car-repair",
+          "2026-07-06-volunteer-nets-call",
+          "2026-06-20-kpba-volunteer-support",
+          "2026-06-14-solomianskyi-charity-fair",
+          "2026-04-18-volunteer-gratitude",
+          "2026-03-24-sviy-dvizh-001"
+        ]
+      }
+    },
+    {
+      "name": "uk-mobile news initial pagination",
+      "passed": true,
+      "details": {
+        "total": 37,
+        "visible": 8
+      }
+    },
+    {
+      "name": "uk-mobile news no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile news oldest-first sort",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile news load more",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile news category filter",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile news empty search state",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile older news deep link revealed",
+      "passed": true,
+      "details": {
+        "id": "2025-07-26-military-gratitude-july26"
+      }
+    },
+    {
+      "name": "uk-mobile news-to-report alias redirect",
+      "passed": true,
+      "details": {
+        "id": "2026-02-12-kharkiv-16-corps-5201",
+        "href": "file:///tmp/avku-browser-file-build/reports/index.html#report-report-2026-02-12-kharkiv-16-corps-5201"
+      }
+    },
+    {
+      "name": "uk-mobile reports no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "uk-mobile report gallery covers link to three latest reports",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile reports filter",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile report search hides unrelated cards",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile report lightbox opens real image",
+      "passed": true,
+      "details": {
+        "open": true,
+        "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg",
+        "expected": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg"
+      }
+    },
+    {
+      "name": "uk-mobile report lightbox closes",
+      "passed": true
+    },
+    {
+      "name": "uk-mobile report full source text opens",
+      "passed": true,
+      "details": {
+        "found": true,
+        "open": true,
+        "text": 862
+      }
+    },
+    {
+      "name": "uk-mobile report-to-news alias redirect",
+      "passed": true,
+      "details": {
+        "id": "report-report-2024-drone-conference",
+        "href": "file:///tmp/avku-browser-file-build/news/index.html#2024-12-21-drone-conference"
+      }
+    },
+    {
+      "name": "en-mobile home news count",
+      "passed": true
+    },
+    {
+      "name": "en-mobile home report count",
+      "passed": true
+    },
+    {
+      "name": "en-mobile home no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "en-mobile home correct language",
+      "passed": true
+    },
+    {
+      "name": "en-mobile home local covers decoded",
+      "passed": true,
+      "details": [
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/video-posters/2026/1997766547575968.jpg",
+          "ready": true,
+          "alt": "Відеозвіт про отримання маскувальних сіток і смаколиків воїнами бригади «Спартан»"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg",
+          "ready": true,
+          "alt": "Фронтові звіти та подяка військової частини А5106 — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2154921278713408-2415294239275578.jpg",
+          "ready": true,
+          "alt": "Одинадцять маскувальних сіток відправили на Харківський напрямок — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-07/10-sumy-car-repair-1.jpg",
+          "ready": true,
+          "alt": "Service members' vehicle for which repair funds are being raised"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-07/06-group-2128268958045307-28347495681517817.jpg",
+          "ready": true,
+          "alt": "Святошинські волонтери продовжують плести маскувальні сітки — фото 1"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/reports/2026-06/20-kpba-meeting-4.jpg",
+          "ready": true,
+          "alt": "Bohdan Kolodiy and a representative of the Kyiv Orthodox Theological Academy"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/news/2026-06-14-solomianskyi-charity-fair.jpg",
+          "ready": true,
+          "alt": "Participants of the charity fair in Vidradnyi Park with an FPV drone"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/gallery/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B7%D0%B2%D1%96%D1%82%202026/672688222_2399249377209539_8727543777020949384_n.jpg",
+          "ready": true,
+          "alt": "Представники АВКУ на заході"
+        },
+        {
+          "src": "file:///tmp/avku-browser-file-build/images/gallery/%D0%A4%D0%BE%D1%82%D0%BE%20%D0%B7%D0%B2%D1%96%D1%82%202026/657164599_2378124655988678_6958044693094812798_n.jpg",
+          "ready": true,
+          "alt": "Учасники фестивалю SVIY DVIZH"
+        }
+      ]
+    },
+    {
+      "name": "en-mobile home cards match real news metadata",
+      "passed": true,
+      "details": {
+        "home_ids": [
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-07-10-sumy-car-repair",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-07-06-volunteer-nets-call",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-06-20-kpba-volunteer-support",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-06-14-solomianskyi-charity-fair",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-04-18-volunteer-gratitude",
+          "file:///tmp/avku-browser-file-build/en/news/index.html#2026-03-24-sviy-dvizh-001"
+        ],
+        "feed_first_six": [
+          "2026-07-10-sumy-car-repair",
+          "2026-07-06-volunteer-nets-call",
+          "2026-06-20-kpba-volunteer-support",
+          "2026-06-14-solomianskyi-charity-fair",
+          "2026-04-18-volunteer-gratitude",
+          "2026-03-24-sviy-dvizh-001"
+        ]
+      }
+    },
+    {
+      "name": "en-mobile news initial pagination",
+      "passed": true,
+      "details": {
+        "total": 37,
+        "visible": 8
+      }
+    },
+    {
+      "name": "en-mobile news no horizontal overflow",
+      "passed": true
+    },
+    {
+      "name": "en-mobile news oldest-first sort",
+      "passed": true
+    },
+    {
+      "name": "en-mobile news load more",
+      "passed": true
+    },
+    {
+      "name": "en-mobile news category filter",
+      "passed": true
+    },
+    {
+      "name": "en-mobile news empty search state",
+      "passed": true
+    },
+    {
+      "name": "en-mobile older news deep link revealed",
+      "passed": true,
+      "details": {
+        "id": "2025-07-26-military-gratitude-july26"
+      }
+    },
+    {
+      "name": "en-mobile news-to-report alias redirect",
+      "passed": true,
+      "details": {
+        "id": "2026-02-12-kharkiv-16-corps-5201",
+        "href": "file:///tmp/avku-browser-file-build/en/reports/index.html#report-report-2026-02-12-kharkiv-16-corps-5201"
+      }
+    },
+    {
+      "name": "en-mobile migrated Kharkiv English text preserved",
+      "passed": true,
+      "details": {
+        "title": "Support for defenders in Kharkiv region: aid for the 16th Army Corps, military unit 5201",
+        "summary": "A generator, FPV drones, camouflage nets, and other essentials were delivered to the 16th Army Corps, military unit 5201.",
+        "alt": "Aid delivery to the 16th Army Corps, military unit 5201, Kharkiv region"
+      }
+    },
+    {
+      "name": "en-mobile reports no horizontal overflow",
+      "passed": true,
+      "details": {
+        "width": 390,
+        "scrollWidth": 390
+      }
+    },
+    {
+      "name": "en-mobile report gallery covers link to three latest reports",
+      "passed": true
+    },
+    {
+      "name": "en-mobile reports filter",
+      "passed": true
+    },
+    {
+      "name": "en-mobile report search hides unrelated cards",
+      "passed": true
+    },
+    {
+      "name": "en-mobile report lightbox opens real image",
+      "passed": true,
+      "details": {
+        "open": true,
+        "src": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg",
+        "expected": "file:///tmp/avku-browser-file-build/images/reports/2026-08/07-group-2155343442004525-1955035385195785.jpg"
+      }
+    },
+    {
+      "name": "en-mobile report lightbox closes",
+      "passed": true
+    },
+    {
+      "name": "en-mobile report full source text opens",
+      "passed": true,
+      "details": {
+        "found": true,
+        "open": true,
+        "text": 857
+      }
+    },
+    {
+      "name": "en-mobile report-to-news alias redirect",
+      "passed": true,
+      "details": {
+        "id": "report-report-2024-drone-conference",
+        "href": "file:///tmp/avku-browser-file-build/en/news/index.html#2024-12-21-drone-conference"
+      }
+    },
+    {
+      "name": "publication assets scope",
+      "passed": true,
+      "details": {
+        "runtime": "home covers and report lightbox images decoded in every locale/viewport",
+        "all_assets": "root static-validation.json checks every local reference"
+      }
+    },
+    {
+      "name": "no browser JavaScript exceptions",
+      "passed": true,
+      "details": []
+    }
+  ],
+  "screenshots": [
+    "/tmp/avku-browser-screenshots/uk-desktop-home-news.png",
+    "/tmp/avku-browser-screenshots/uk-desktop-news.png",
+    "/tmp/avku-browser-screenshots/uk-desktop-report-lightbox.png",
+    "/tmp/avku-browser-screenshots/en-desktop-home-news.png",
+    "/tmp/avku-browser-screenshots/en-desktop-news.png",
+    "/tmp/avku-browser-screenshots/en-desktop-report-lightbox.png",
+    "/tmp/avku-browser-screenshots/uk-mobile-home-news.png",
+    "/tmp/avku-browser-screenshots/uk-mobile-news.png",
+    "/tmp/avku-browser-screenshots/uk-mobile-report-lightbox.png",
+    "/tmp/avku-browser-screenshots/en-mobile-home-news.png",
+    "/tmp/avku-browser-screenshots/en-mobile-news.png",
+    "/tmp/avku-browser-screenshots/en-mobile-report-lightbox.png"
+  ],
+  "errors": [],
+  "limitations": [
+    "External Facebook/source URLs and donation APIs are excluded from runtime assertions.",
+    "Screenshots remain under /tmp and are not publication assets.",
+    "HTTP navigation stalled in both Chromium 151 and 148 in this environment; runtime checks use a temporary file transport copy. Root static-validation.json covers the original routes and all original local references."
+  ],
+  "browser_version": "HeadlessChrome/148.0.7778.97",
+  "passed": true,
+  "counts": {
+    "checks": 92,
+    "passed": 92,
+    "failed": 0,
+    "unique_cover_assets_decoded": 9,
+    "image_decode_assertions": 40
+  },
+  "visual_checks": {
+    "screenshots_refreshed": true,
+    "viewports": [
+      {
+        "width": 1440,
+        "height": 1000
+      },
+      {
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "locales": [
+      "uk",
+      "en"
+    ],
+    "screenshot_note": "Home/news captures wait for fonts and animations; home news capture uses instant programmatic scrolling to avoid recording an intermediate smooth scroll."
+  }
+}

@@ -5,6 +5,7 @@ import "../../styles/pages/home.css";
 import fs from "node:fs";
 import { getCollection } from "astro:content";
 import { SITE_URL, localePath, useTranslations, type Lang } from "../../i18n/ui";
+import { newsPublications, publicationCover, publicationDateLabel, publicationId, publishedPublications } from "../../lib/publications";
 
 interface Props {
   lang: Lang;
@@ -54,90 +55,20 @@ const counters = [
   { target: 3120, labelKey: "nets_made" },
 ];
 
-const formatDate = (iso) => {
-  if (!iso) return "";
-  const d = new Date(String(iso));
-  if (Number.isNaN(d.getTime())) return String(iso);
-  return new Intl.DateTimeFormat(en ? "en" : "uk-UA", {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(d);
-};
-
-const formatNewsDate = (iso, locale) => {
-  if (!iso) return "";
-  const d = new Date(`${String(iso).slice(0, 10)}T00:00:00`);
-  if (Number.isNaN(d.getTime())) return String(iso);
-  return new Intl.DateTimeFormat(locale, {
-    day: "numeric",
-    month: "long",
-    year: "numeric",
-  }).format(d);
-};
-
-const reportEntries = await getCollection("reports", ({ data }) =>
-  data.draft !== true && Array.isArray(data.media) && data.media.length > 0
-);
-
-const reports = reportEntries.map((entry) => ({
-  id: entry.id.replace(/\/index$/, ""),
-  titleFallback: entry.data.titleFallback,
-  dateISO: entry.data.dateISO,
-  dateTimeISO: entry.data.dateTimeISO || `${entry.data.dateISO}T00:00:00+03:00`,
-  media: entry.data.media || [],
-}));
-
-const reportsSorted = [...reports].sort((a, b) => {
-  const byTime = Date.parse(b.dateTimeISO) - Date.parse(a.dateTimeISO);
-  return byTime || a.id.localeCompare(b.id);
-});
-
-const featuredReportIds = [
-  "report-2026-solomianskyi-charity-fair",
-  "report-2026-east-support",
-  "report-2026-easter-basket-eco-198",
-];
-
-const featuredReportCovers = {
-  "report-2026-solomianskyi-charity-fair": {
-    src: "/images/reports/2026-06/14-charity-fair-2.jpg",
-    alt: "Учасники благодійного ярмарку демонструють FPV-дрон",
-  },
-  "report-2026-easter-basket-eco-198": {
-    src: "images/gallery/Фото звіт 2026/674898696_942526211994305_1699572521606974867_n.jpg",
-    alt: "Учасники благодійного ярмарку в ліцеї з великодніми виробами",
-  },
-} satisfies Record<string, { src: string; alt?: string }>;
-
-const reportById = new Map(reports.map((r) => [r.id, r]));
-const selectedReportIds = new Set(featuredReportIds);
-const selectedReports = featuredReportIds
-  .map((id) => reportById.get(id))
-  .filter(Boolean);
-
-for (const report of reportsSorted) {
-  if (selectedReports.length >= 3) break;
-  if (selectedReportIds.has(report.id)) continue;
-  selectedReports.push(report);
-  selectedReportIds.add(report.id);
-}
-
-const photoReports = selectedReports.map((r) => {
-  const titleUk = r?.titleFallback || r?.titleKey || "Фотозвіт";
-  const dateLabel = formatDate(r?.dateISO);
-  const text = en
-    ? (dateLabel ? `${dateLabel} — Photo report` : "Photo report")
-    : (dateLabel ? `${dateLabel} — ${titleUk}` : titleUk);
-
-  const cover = Array.isArray(r?.media) && r.media.length ? r.media[0] : null;
-  const coverOverride = featuredReportCovers[String(r?.id ?? "")];
-  const img = coverOverride?.src || (cover?.src ? `/${String(cover.src).replace(/^\//, "")}` : "/logo.png");
-  const alt = coverOverride?.alt || cover?.alt || titleUk;
-  const href = r?.id ? `${link("/reports")}#report-${encodeURIComponent(String(r.id))}` : link("/reports");
-
-  return { img, alt, text, href };
-});
+const photoReports = publishedPublications(await getCollection("reports"))
+  .map((entry) => ({ entry, cover: publicationCover(entry.data.media) }))
+  .filter(({ cover }) => cover !== null)
+  .slice(0, 3)
+  .map(({ entry, cover }) => {
+    const title = pick(entry.data.titleFallback, entry.data.titleEn || "Photo report");
+    const dateLabel = publicationDateLabel(entry.data.dateISO, en ? "en" : "uk-UA");
+    return {
+      img: cover!.src,
+      alt: cover!.alt || title,
+      text: `${dateLabel} — ${title}`,
+      href: `${link("/reports")}#report-${encodeURIComponent(publicationId(entry.id))}`,
+    };
+  });
 
 // Відгуки
 const testimonials = [
@@ -221,28 +152,8 @@ const partners = [
   return { ...p, logo };
 });
 
-// Картки головної беруться з колекції новин, тому новий матеріал не треба
-// дублювати вручну в цьому компоненті.
-const homeNewsEntries = await getCollection("news", ({ data }) =>
-  data.draft !== true && data.showOnHome === true
-);
-
-const latestNews = homeNewsEntries
-  .map((entry) => ({
-    title: entry.data.title,
-    titleEn: entry.data.titleEn || entry.data.title,
-    dateISO: entry.data.dateISO,
-    dateTimeISO: entry.data.dateTimeISO || `${entry.data.dateISO}T00:00:00+03:00`,
-    dateLabel: entry.data.dateLabel || formatNewsDate(entry.data.dateISO, "uk-UA"),
-    dateLabelEn: formatNewsDate(entry.data.dateISO, "en"),
-    text: entry.data.excerpt,
-    textEn: entry.data.excerptEn || entry.data.excerpt,
-    anchor: entry.id.replace(/\/index$/, ""),
-  }))
-  .sort((a, b) => {
-    const byTime = Date.parse(b.dateTimeISO) - Date.parse(a.dateTimeISO);
-    return byTime || a.anchor.localeCompare(b.anchor);
-  });
+// Спільна з розділом «Новини» вибірка: шість останніх опублікованих матеріалів.
+const latestNews = newsPublications(await getCollection("news")).slice(0, 6);
 
 // JSON-LD
 const orgName = en
@@ -461,15 +372,16 @@ const orgJsonLd = {
       <div class="news-items">
         {latestNews.map((n) => (
           <article class="news-item">
+            {n.img ? <img class="news-item__image" src={asset(n.img)} alt={pick(n.imgAlt, n.imgAltEn)} loading="lazy" decoding="async" /> : null}
             <h3>{pick(n.title, n.titleEn)}</h3>
 
             <p class="news-meta">
               <time datetime={n.dateISO} aria-label={pick(n.dateLabel, n.dateLabelEn)}>{pick(n.dateLabel, n.dateLabelEn)}</time>
             </p>
 
-            <p>{pick(n.text, n.textEn)}</p>
+            <p>{pick(n.excerpt, n.excerptEn)}</p>
 
-            <a href={`${link("/news")}#${n.anchor}`} aria-label={pick(n.title, n.titleEn)} data-translate="cta_details">{t("cta_details")}</a>
+            <a href={`${link("/news")}#${encodeURIComponent(n.id)}`} aria-label={pick(n.title, n.titleEn)} data-translate="cta_details">{t("cta_details")}</a>
           </article>
         ))}
       </div>
