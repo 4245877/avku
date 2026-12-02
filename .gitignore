@@ -66,3 +66,15 @@ logs/
 tmp/
 temp/
 .cache/
+*.bak
+*.orig
+*.rej
+
+# Browser test artifacts and local exports
+/.playwright/
+/.playwright-mcp/
+/playwright-report/
+/test-results/
+/browser-profile/
+/facebook-export/
+*.har

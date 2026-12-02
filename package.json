@@ -8,7 +8,6 @@
   "scripts": {
     "dev:web": "npm -w apps/web run dev -- --host",
     "build:web": "npm -w apps/web run build",
-    "preview:web": "npm -w apps/web run preview -- --host",
-    "dev:bot": "npm -w apps/bot run dev"
+    "preview:web": "npm -w apps/web run preview -- --host"
   }
 }
