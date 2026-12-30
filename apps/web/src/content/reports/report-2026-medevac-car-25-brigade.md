@@ -10,7 +10,7 @@ media:
 social:
   labelFallback: "Допис у Facebook"
   href: "https://www.facebook.com/bogdan.kolodiy.go/posts/pfbid02cumMc96TYxh8HBeeijZJAXCFak7T1mCLxg5JW4nKYB8cU76Fb3vmSaX5hrgKM5nel"
-draft: false
+draft: true
 ---
 
 Придбаний автомобіль має стати надійним помічником бойового медика та допомагати рятувати життя військових.

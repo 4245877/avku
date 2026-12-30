@@ -1,7 +1,7 @@
 ---
-titleFallback: "Танець добра: 58 000 грн на ЗСУ від Dance Studio Luna"
+titleFallback: "Dance Studio Luna провела благодійне новорічне шоу"
 titleKey: "report_2024_luna_charity_show_title"
-summaryFallback: "Партнери Dance Studio Luna провели новорічне шоу та аукціон, зібравши 58 000 грн. Кошти підуть на дрони для ЗСУ, допомогу сиротам та родині танцюриста. Дякуємо за творчість, що об’єднує заради добрих справ!"
+summaryFallback: "Партнери АВКУ з Dance Studio Luna провели новорічне шоу й благодійний аукціон на підтримку ЗСУ, дітей-сиріт та родини танцюриста."
 summaryKey: "report_2024_luna_charity_show_sum"
 dateISO: "2024-12-26"
 category: "partners"
@@ -20,7 +20,7 @@ media:
 
     src: "images/gallery/Фото звіт 2024/60.jpg"
     alt: "Благодійний аукціон"
-    caption: "Збір коштів на ЗСУ"
+    caption: "Виступ учасників благодійного шоу"
   -
 
     src: "images/gallery/Фото звіт 2024/61.jpg"

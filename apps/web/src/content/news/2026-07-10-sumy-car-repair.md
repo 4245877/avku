@@ -17,7 +17,7 @@ media:
 sourceLabel: "Facebook Богдана Колодія"
 sourceLabelEn: "Bohdan Kolodiy on Facebook"
 showOnHome: true
-draft: false
+draft: true
 ---
 
 Долучилися до збору на ремонт автомобіля для наших військовослужбовців на Сумський напрям наших захисників.
